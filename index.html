@@ -3,16 +3,40 @@
 <body><header><div><p>承齿回座试台</p><h1>Ratchet Deck</h1></div><output id="status" aria-live="polite"></output></header>
 <main>
 <section id="deck" aria-labelledby="deck-title"><h2 id="deck-title">手柄与原齿圈</h2>
-<div class="actions"><label>实台 <select id="mode"><option value="lesson">Stroke lesson</option><option value="work">Shop shift</option></select></label><button id="reset">另开原台</button><button id="issue">封存原轮</button></div>
-<div id="track" role="img" aria-label="当前轮位与原承齿"></div>
+<div class="actions"><label>实台 <select id="mode"><option value="lesson">Stroke lesson</option><option value="work" selected>Shop shift</option></select></label><button id="reset">另开原台</button><button id="issue">封存原轮</button></div>
+<div class="actions" id="kit-bar"><label>一次性承齿套件 · 总动作限 <input id="kit-limit" type="number" min="1" max="8" step="1" value="6"></label><button id="kit-install">新局开头装套件</button><button id="transfer">真实卸载转环</button></div>
+<p class="hint">仅空白零位 Shop shift 新局可装套件；原手柄只到 0、2、5，轮位不超过 10；正回落到非 0 齿耗用该承托面，它仍撑住当前负载。</p>
+<div id="track" role="img" aria-label="真轮位、已耗齿与当前承载"></div>
+<p class="legend"><span class="swatch current-swatch"></span>真轮位 <span class="swatch tooth-swatch"></span>原承齿 <span class="swatch worn-swatch"></span>已耗齿 <span class="swatch bearing-swatch"></span>当前承载</p>
 <div class="actions" id="stops" aria-label="扳到实际档位"><button data-stop="0">扳到 0</button><button data-stop="2">扳到 2</button><button data-stop="5">扳到 5</button></div>
 <p id="position" class="metric"></p><p id="budget"></p><p id="seal"></p>
 <div class="scroll"><table><thead><tr><th>实际步</th><th>手柄</th><th>带载前</th><th>带载位</th><th>承齿</th><th>真回落</th></tr></thead><tbody id="strokes"></tbody></table></div>
 </section>
+<section aria-labelledby="planner-title"><h2 id="planner-title">真实续局规划（只从当前现场重算）</h2>
+<div class="actions">
+<label>后续受载位一 <input id="plan-p1" type="number" min="0" max="10" step="1" value="5"></label>
+<label>后续受载位二 <input id="plan-p2" type="number" min="0" max="10" step="1" value="9"></label>
+<label>总动作限 <input id="plan-budget" type="number" min="1" max="8" step="1" value="6"></label>
+<label>默认保住 <select id="plan-pref"><option value="0">第一项能力</option><option value="1">第二项能力</option></select></label>
+<button id="plan-preview">重算预览</button><button id="plan-adopt">实扳下一柄</button>
+</div>
+<p class="hint">预览不算实动；冷开或手动偏离后按真轮位、手柄、耗齿、承载与剩余预算重排，不重做前缀、不固定示例表。</p>
+<div id="planner-out" class="scroll"></div>
+</section>
 <section class="proof" aria-labelledby="proof-title"><div><h2 id="proof-title">旧行程表</h2><canvas id="old" width="235" height="108" aria-label="旧式总行程"></canvas><p id="legacy-source"></p></div>
 <div><audio id="audio" controls preload="none" aria-label="试听实扳齿声"></audio><div class="actions"><button id="png">导旧 PNG</button><button id="csv">导实扳表 CSV</button><button id="wav">导齿声 WAV</button></div><div class="actions"><button id="save">保存本台</button><button id="reopen">重开本台</button><button id="file">下载原档</button><label class="source-file">打开原档<input type="file" id="open" accept="application/json,.json"></label></div></div>
 </section>
-<section aria-labelledby="collar-title"><h2 id="collar-title">独立验夹回座</h2>
+<section aria-labelledby="dock-title"><h2 id="dock-title">独立一次性承齿验夹</h2>
+<div class="actions"><label>夹号 <input id="dock-serial" type="text" value=""></label><button id="dock-open">另开独立空夹</button><button id="dock-take">接手卸载环（零位）</button></div>
+<div class="actions"><label>受载位 0–10 <input id="dock-pos" type="number" min="0" max="10" step="1" value="5"></label>
+<label>允许退距 <input id="dock-allow" type="number" min="0" max="10" step="1" value="1"></label>
+<button id="dock-push">实际顶载</button><button id="dock-release">撤顶实收/拒收</button><button id="dock-return">实际退件</button></div>
+<p class="hint">顶载不得低于夹上真实轮位；等于当前轮位未真正抬离不清承载例外；已顶载必须先撤；夹上耗齿与位置跨试保留，不每试重置。</p>
+<p id="dock-state" class="metric"></p>
+<div class="scroll"><table><thead><tr><th>试次</th><th>加载位</th><th>承齿</th><th>实退距</th><th>允许退距</th><th>结果</th></tr></thead><tbody id="dock-trials"></tbody></table></div>
+<h3>已接实体</h3><div id="accepted"></div><p id="blocked-list" class="hint"></p>
+</section>
+<section aria-labelledby="collar-title"><h2 id="collar-title">原独立验夹回座（普通封存原轮入口，保持不变）</h2>
 <div class="actions"><label>独立验夹 <select id="collar"><option value="even">Even collar</option><option value="offset">Offset collar</option><option value="covered">Covered collar</option></select></label><button id="fit">装夹</button><button id="load">顶到下一个受载位</button><button id="release">撤顶测回座</button></div>
 <p id="collar-state"></p><div class="scroll"><table><thead><tr><th>实项</th><th>起位</th><th>承位</th><th>回退</th></tr></thead><tbody id="measures"></tbody></table></div>
 <p id="legacy-collar" class="metric"></p><div class="actions"><button id="receiving-csv">导本夹原表</button><button id="retain">留本夹原票</button></div><div id="stored"></div>
