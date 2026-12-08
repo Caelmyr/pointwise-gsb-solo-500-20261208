@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ratchet Deck</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><p>承齿回座试台</p><h1>Ratchet Deck</h1></div><output id="status" aria-live="polite"></output></header>
+<main>
+<section id="deck" aria-labelledby="deck-title"><h2 id="deck-title">手柄与原齿圈</h2>
+<div class="actions"><label>实台 <select id="mode"><option value="lesson">Stroke lesson</option><option value="work">Shop shift</option></select></label><button id="reset">另开原台</button><button id="issue">封存原轮</button></div>
+<div id="track" role="img" aria-label="当前轮位与原承齿"></div>
+<div class="actions" id="stops" aria-label="扳到实际档位"><button data-stop="0">扳到 0</button><button data-stop="2">扳到 2</button><button data-stop="5">扳到 5</button></div>
+<p id="position" class="metric"></p><p id="budget"></p><p id="seal"></p>
+<div class="scroll"><table><thead><tr><th>实际步</th><th>手柄</th><th>带载前</th><th>带载位</th><th>承齿</th><th>真回落</th></tr></thead><tbody id="strokes"></tbody></table></div>
+</section>
+<section class="proof" aria-labelledby="proof-title"><div><h2 id="proof-title">旧行程表</h2><canvas id="old" width="235" height="108" aria-label="旧式总行程"></canvas><p id="legacy-source"></p></div>
+<div><audio id="audio" controls preload="none" aria-label="试听实扳齿声"></audio><div class="actions"><button id="png">导旧 PNG</button><button id="csv">导实扳表 CSV</button><button id="wav">导齿声 WAV</button></div><div class="actions"><button id="save">保存本台</button><button id="reopen">重开本台</button><button id="file">下载原档</button><label class="source-file">打开原档<input type="file" id="open" accept="application/json,.json"></label></div></div>
+</section>
+<section aria-labelledby="collar-title"><h2 id="collar-title">独立验夹回座</h2>
+<div class="actions"><label>独立验夹 <select id="collar"><option value="even">Even collar</option><option value="offset">Offset collar</option><option value="covered">Covered collar</option></select></label><button id="fit">装夹</button><button id="load">顶到下一个受载位</button><button id="release">撤顶测回座</button></div>
+<p id="collar-state"></p><div class="scroll"><table><thead><tr><th>实项</th><th>起位</th><th>承位</th><th>回退</th></tr></thead><tbody id="measures"></tbody></table></div>
+<p id="legacy-collar" class="metric"></p><div class="actions"><button id="receiving-csv">导本夹原表</button><button id="retain">留本夹原票</button></div><div id="stored"></div>
+</section>
+</main><script type="module" src="src/app.mjs"></script></body></html>
